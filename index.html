@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 Şubat 💗</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ecb,#ffc1e3);
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Sağ üst yazı */
+.signature{
+    position:fixed;
+    top:15px;
+    right:20px;
+    font-weight:bold;
+    color:white;
+    font-size:18px;
+    text-shadow:0 0 10px rgba(255,255,255,0.8);
+}
+
+/* Kalp animasyonu */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:0.8;
+    }
+    to{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Soru kutusu */
+.box{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff4fa3;
+    color:white;
+}
+
+#noBtn{
+    background:#999;
+    color:white;
+}
+
+/* Final sayfa */
+.final{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    width:100%;
+    background:white;
+    text-align:center;
+    animation:fadeIn 1.2s ease;
+}
+
+.final p{
+    font-size:22px;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signature">nehir💗ömer</div>
+
+<div class="box" id="questionBox">
+    <h2>AŞKIM BENİ SEVİYOR MUSUN?</h2>
+    <button id="yesBtn">Evet</button>
+    <button id="noBtn">Hayır</button>
+</div>
+
+<div class="final" id="finalPage">
+    <div style="font-size:45px;">💗🌸🐻🐰🐶🌷💖</div>
+    <p>
+        Kalbimde, sana ait<br>
+        Küçük bir yer değil,<br>
+        Koca bir dünya var.<br><br>
+        Senin sevgin benim en büyük servetim sevgilim<br>
+        seni çok seviyorum💗.
+    </p>
+</div>
+
+<script>
+let noCount = 0;
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let box = document.getElementById("questionBox");
+let finalPage = document.getElementById("finalPage");
+
+/* Hayır butonu */
+noBtn.addEventListener("click", function(){
+    noCount++;
+
+    if(noCount < 4){
+        yesBtn.style.transform = "scale(" + (1 + noCount*0.4) + ")";
+    } 
+    else{
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.fontSize = "50px";
+        yesBtn.style.borderRadius = "0";
+        noBtn.style.display = "none";
+    }
+});
+
+/* Evet */
+yesBtn.addEventListener("click", function(){
+    box.style.display = "none";
+    finalPage.style.display = "flex";
+});
+
+/* Arka planda kalpler */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
